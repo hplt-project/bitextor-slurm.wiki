@@ -26,7 +26,7 @@ Edit `config.d/10.lumi.sh` to set up working directories for processed data:
 - Change `SCRATCH_DIR` to the bitexting working directory `/scratch/project_462000688/dayyan/sharded_data`. **BEWARE** that this is a shared directory that other uses will be working on. So, make sure you execute only the languages you have assigned.
 - Change `SLURM_LOGS` to your own logs directory to avoid storing logs in the same directory as other users. THIS DIRECTORY NEEDS TO BE CREATED before running jobs, otherwise they will fail. Also note that this directory can grow significantly in number of files, so make sure to clean it from time to time.
 - Set up collection names and directories.
-```
+```bash
         export DATA_CLEANING=$SCRATCH_DIR/clean
         #export COLLECTION_ROOT="$SCRATCH_DIR/data"
         declare -A COLLECTIONS=(
