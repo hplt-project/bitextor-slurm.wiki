@@ -12,7 +12,7 @@ Please ignore "Compiling Software" section in README, instead follow these steps
 
 Clone the repo (do not clone recursively) and swith to `lumi` branch
 ```
-git clone https://github.com/paracrawl/bitextor-slurm
+git clone https://github.com/hplt-project/bitextor-slurm
 cd bitextor-slurm
 git checkout lumi
 ```
