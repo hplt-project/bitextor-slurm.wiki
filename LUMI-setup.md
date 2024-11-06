@@ -26,6 +26,33 @@ Edit `config.d/10.lumi.sh` to set up working directories for processed data:
 - Change `SCRATCH_DIR` to the bitexting working directory `/scratch/project_462000688/dayyan/sharded_data`. **BEWARE** that this is a shared directory that other uses will be working on. So, make sure you execute only the languages you have assigned.
 - Change `SLURM_LOGS` to your own logs directory to avoid storing logs in the same directory as other users. THIS DIRECTORY NEEDS TO BE CREATED before running jobs, otherwise they will fail. Also note that this directory can grow significantly in number of files, so make sure to clean it from time to time.
 - Set up collection names and directories.
+```
+        export DATA_CLEANING=$SCRATCH_DIR/clean
+        #export COLLECTION_ROOT="$SCRATCH_DIR/data"
+        declare -A COLLECTIONS=(
+                ["archivebot"]="$SCRATCH_DIR/archivebot",
+                ["cc13"]="$SCRATCH_DIR/cc13",
+                ["cc14"]="$SCRATCH_DIR/cc14",
+                ["cc15"]="$SCRATCH_DIR/cc15",
+                ["cc16"]="$SCRATCH_DIR/cc16",
+                ["cc17"]="$SCRATCH_DIR/cc17",
+                ["cc18"]="$SCRATCH_DIR/cc18",
+                ["cc19"]="$SCRATCH_DIR/cc19",
+                ["cc20"]="$SCRATCH_DIR/cc20",
+                ["cc21"]="$SCRATCH_DIR/cc21",
+                ["cc22"]="$SCRATCH_DIR/cc22",
+                ["cc23"]="$SCRATCH_DIR/cc23",
+                ["survey3"]="$SCRATCH_DIR/survey3",
+                ["wide10"]="$SCRATCH_DIR/wide10",
+                ["wide11"]="$SCRATCH_DIR/wide11",
+                ["wide12"]="$SCRATCH_DIR/wide12",
+                ["wide15"]="$SCRATCH_DIR/wide15",
+                ["wide16"]="$SCRATCH_DIR/wide16",
+                ["wide17"]="$SCRATCH_DIR/wide17",
+                ["wide5"]="$SCRATCH_DIR/wide5",
+                ["wide6"]="$SCRATCH_DIR/wide6",
+        )
+```
 - Other relevant variables that may not need modifications:
   - `SBATCH_ACCOUNT` specifies the project that will be billed for the computing hours.
   - `SBATCH_PARTITION`: we will be using `small` since we do not have multi-node jobs and it allows more jobs running.
