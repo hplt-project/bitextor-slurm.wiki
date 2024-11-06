@@ -119,34 +119,3 @@ After all the configuration, all the steps can be followed as the README explain
 Each processing step follows the scheme "run process writing to output file with a temporary suffix" then remove the suffix to mark it as finished.
 So every time a job fails or does not finish properly, it will leave temp files all over the place.
 Cleaning them regularly if the jobs fail, is advised in order to reduce the number of files.
-
-### Scheduling in 'small' partition
-Some steps, like `tokenise` and `split-text` are using serial jobs, so allocating more CPUs per job does not parallelize them.
-But allocating more than one CPU will provide, in the case of 'small' partition, more memory to prevent running out of it.
-So running
-```
-TPB=1 TPN=3 ./05.tokenisesh output_wide15_filtered_sample12 es
-```
-will schedule an array job of size the total number of batches that we have for that language, where each job will process in serial that batch. Having 3 CPUs will provide more ram.
-
-In an scenario where we have more batches, therefore size of job array, bigger than the limit of jobs (200), we can increase the TPB so that each job processes more than one batch.
-Note that this won't increase the parallelization, only avoid the scheduler limits.
-
-To allocate more cpus per job and let the threading parallelize in non-serial steps do
-```
-TPN=1 SBATCH_CPUS_PER_TASK=128 ./04.translate.sh
-```
-
-### Scheduling in 'standard' partition
-We are not using this partition by now, but will probably use it in next runs.
-
-It is important to know that `standard` partition does allocate full nodes and not sub-node resources.
-So TPN variable won't affect the number of CPUs allocated.
-Each job in the array will have 128 cores.
-To take advantage of the full node in serial steps, we will need to run with
-```
-TPB=128 ./05.tokenise.sh ...
-```
-or something high like 64, to have most of the cores process a batch.
-Note that 128 would spawn a lot of processes and can lead to OOM, so decreasing it a bit could be reasonable.
-But this is not tested.
