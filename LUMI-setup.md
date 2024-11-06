@@ -2,7 +2,7 @@ Recommended reads:
 - https://docs.lumi-supercomputer.eu/storage/
 - https://docs.lumi-supercomputer.eu/runjobs/
 - https://docs.lumi-supercomputer.eu/software/installing/container-wrapper/
-- https://github.com/paracrawl/cirrus-scripts#readme
+- https://github.com/hplt-project/bitextor-slurm#readme
 - https://docs.google.com/document/d/1YyjdWofZ65ib9qTnGiJ8n0Rvgm4PKRhwvnFYfXrSMRg/edit?usp=sharing
 - https://docs.google.com/presentation/d/1fADyGoYIi1XL8_iY2cW5_cqaAeF3LNSZ4c1GsP00J2A/edit?usp=sharing
 
