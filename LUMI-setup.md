@@ -28,7 +28,7 @@ Edit `config.d/10.lumi.sh` to set up working directories for processed data:
 - Set up collection names and directories.
 ```bash
         export DATA_CLEANING=$SCRATCH_DIR/clean
-        #export COLLECTION_ROOT="$SCRATCH_DIR/data"
+        export COLLECTION_ROOT="$SCRATCH_DIR"
         declare -A COLLECTIONS=(
                 ["archivebot"]="$SCRATCH_DIR/archivebot"
                 ["cc13"]="$SCRATCH_DIR/cc13"
