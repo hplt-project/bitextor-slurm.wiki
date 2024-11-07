@@ -94,11 +94,11 @@ shortlist:
 beam-size: 1
 normalize: 1.0
 word-penalty: 0
-mini-batch: 16
-maxi-batch: 100
+mini-batch: 8
+maxi-batch: 500
 maxi-batch-sort: src
 workspace: 256
-max-length: 300
+max-length: 400
 max-length-crop: true
 gemm-precision: int8shiftAlphaAll
 ```
