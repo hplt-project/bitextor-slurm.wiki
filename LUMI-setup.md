@@ -119,3 +119,33 @@ After all the configuration, all the steps can be followed as the README explain
 Each processing step follows the scheme "run process writing to output file with a temporary suffix" then remove the suffix to mark it as finished.
 So every time a job fails or does not finish properly, it will leave temp files all over the place.
 Cleaning them regularly if the jobs fail, is advised in order to reduce the number of files.
+
+For example, to list the temporary files:
+```
+find *-shards/$lang/ -name "*.gz.[0-9]*"
+```
+
+### Distribution of jobs
+Here are the parameters that should, more or less, balance the jobs to have less amount of slurm array tasks but not huge jobs. It is advised to read https://github.com/hplt-project/bitextor-slurm#environment-variables first.
+
+For `03.split`
+```
+TPB=1024 TPN=128 ./03.split-text.sh $collection $lang
+```
+
+
+For `04.translate`
+```
+TPB=32 TPN=2 ./04.translate.sh $collection $lang
+```
+note that `04.translate` uses 64 cores by default for each batch. Therefore `TPN=2` uses all the 128 physical cores on each node.
+
+For `05.tokenise`
+```
+TPB=1024 TPN=128 ./05.tokenise.sh $collection $lang
+```
+
+For `06.align`
+```
+TPB=128 TPN=32 ./06.align.sh $collection $lang
+```
