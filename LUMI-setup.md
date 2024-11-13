@@ -72,11 +72,15 @@ To configure translation step with a Bergamot student, the following steps are r
 - Download the student model files to `models/es-en/esen.student.tiny11` and create a symlink.
 - Create a symlink to `models/translate-bergamot`.
 ```bash
+cd models/es-en
+ln -s ../translate-bergamot.sh translate.sh # relative symblink seems to work better
+```
+```
 zaragoza2@uan01:~/proj_462000252/zaragoza/cirrus-scripts> ll models/es-en/
 total 8.0K
 drwxrws--- 2 zaragoza2 project_462000252 4.0K May 11 13:03 esen.student.tiny11
 lrwxrwxrwx 1 zaragoza2 project_462000252   19 May 11 13:14 model -> esen.student.tiny11
-lrwxrwxrwx 1 zaragoza2 project_462000252   84 May 11 13:00 translate.sh -> /users/zaragoza2/proj_462000252/zaragoza/cirrus-scripts/models/translate-bergamot.sh
+lrwxrwxrwx 1 zaragoza2 project_462000252   84 May 11 13:00 translate.sh -> ../translate-bergamot.sh
 ```
 Note that `translate-bergamot.sh` will look for `marian-decoder` config at `models/es-en/model/config.yml`. This is an optimized example for bergamot models:
 ```yml
