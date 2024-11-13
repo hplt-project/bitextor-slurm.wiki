@@ -129,27 +129,69 @@ For example, to list the temporary files:
 find *-shards/$lang/ -name "*.gz.[0-9]*"
 ```
 
-### Distribution of jobs
-Here are the parameters that should, more or less, balance the jobs to have less amount of slurm array tasks but not huge jobs. It is advised to read https://github.com/hplt-project/bitextor-slurm#environment-variables first.
+### Example execution for one language
+It is advised to read https://github.com/hplt-project/bitextor-slurm#environment-variables first.
+
+These are the parameters used to process Basque.
+
+To run for all collections the submission scripts can be wrapped inside a loop
+```
+for collection in $(./collections.sh); do
+    ./step-script.sh $collection $lang
+done
+```
+**`collections.sh` lists all the collections in the config**, so make sure there are no collections used for test in the config or comment them out before using the script.
 
 For `03.split`
 ```
-TPB=1024 TPN=128 ./03.split-text.sh $collection $lang
+TPB=1024 TPN=128 ./03.split-text.sh $collection eu
 ```
 
 
 For `04.translate`
 ```
-TPB=32 TPN=2 ./04.translate.sh $collection $lang
+TPB=32 TPN=2 ./04.translate.sh $collection eu
 ```
 note that `04.translate` uses 64 cores by default for each batch. Therefore `TPN=2` uses all the 128 physical cores on each node.
 
 For `05.tokenise`
 ```
-TPB=1024 TPN=128 ./05.tokenise.sh $collection $lang
+TPB=1024 TPN=128 ./05.tokenise.sh $collection eu
 ```
 
 For `06.align`
 ```
-TPB=128 TPN=32 ./06.align.sh $collection $lang
+TPB=128 TPN=32 ./06.align.sh $collection eu
+```
+
+For `07.fix`
+```
+TPB=256 TPN=32 ./07.fix.sh $collection eu
+```
+
+For `08.score` 
+```
+TPB=256 TPN=32 ./08.score.sh $collection eu
+```
+
+For `09.clean`
+```
+TPB=512 TPN=32 ./09.clean.sh $collection eu
+```
+
+For `10.reduce-classified`
+```
+# collections.sh will list all collection names in the config
+# make sure collections for testing are commented out in the config or removed before using it
+./10.reduce-classified.sh eu $(./collections.sh)
+```
+
+For `11.reduce-filtered`
+```
+./11.reduce-filtered.sh eu $(./collections.sh)
+```
+
+For `12.reduce-tmx`
+```
+./12.reduce-tmx.sh eu $(./collections.sh)
 ```
