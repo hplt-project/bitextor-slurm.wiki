@@ -133,6 +133,11 @@ ln -s ../spa-eng-ct2 model
 ln -s ../translate-opus-ct2.sh translate.sh
 ```
 
+To submit jobs use:
+```
+TPB=64 TPN=4 SBATCH_CPUS_PER_TASK=32 ./04.translate.sh $collection $lang
+```
+
 ## Run the pipeline
 After all the configuration, all the steps can be followed as the README explains.
 
