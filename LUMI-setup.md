@@ -135,6 +135,7 @@ ln -s ../translate-opus-ct2.sh translate.sh
 
 To submit jobs use:
 ```
+# Run each ctranslate2 process (4 in total per task) with 32 threads seems more efficient than 64
 TPB=64 TPN=4 SBATCH_CPUS_PER_TASK=32 ./04.translate.sh $collection $lang
 ```
 
