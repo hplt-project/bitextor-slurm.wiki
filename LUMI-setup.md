@@ -116,6 +116,23 @@ Note the use of `foldfilter` wrapper to chop very long lines before translation 
 **WARNING**: `foldfilter` can [mess up with spaces](https://github.com/kpu/preprocess/issues/21) in some cases, can't handle languages without spaces, for example.
 Check outputs before using it.
 
+### Run teacher models with CTranslate2 on CPU
+To use an OpusMT teacher with CTranslate2, download the zip, extract it, convert the model and copy the vocab files like this:
+```
+cd bitextor-slurm
+singularity exec -B $(pwd -P) --pwd $(pwd -P) bitextor-slurm.sif bash
+ct2-marian-converter \
+   --quantization int8 \
+   --model_path spa-eng/opus1m+bt.spm32k-spm32k.transformer-align.model1.npz.best-perplexity.npz \
+   --vocab_paths spa-eng/opus1m+bt.spm32k-spm32k.vocab.yml spa-eng/opus1m+bt.spm32k-spm32k.vocab.yml \
+   --output_dir models/spa-eng-ct2
+exit
+cp spa-eng/{source,target}.spm models/spa-eng-ct2 # the ctranslate scripts expects source.spm and target.spm as SP models
+cd models/es-en
+ln -s ../spa-eng-ct2 model
+ln -s ../translate-opus-ct2.sh translate.sh
+```
+
 ## Run the pipeline
 After all the configuration, all the steps can be followed as the README explains.
 
