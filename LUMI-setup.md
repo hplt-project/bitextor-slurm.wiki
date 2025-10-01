@@ -113,6 +113,7 @@ Marian Bergamot CPU version is compiled and configured in `translate-bergamot.sh
 To use other types of translators, you will need to compile/install it by yourself and configure `translate.sh`.
 Take a look at translation template scripts in `models/` directory to have an idea of what is needed.
 Note the use of `foldfilter` wrapper to chop very long lines before translation and rejoin them at the output.
+
 **WARNING**: `foldfilter` can [mess up with spaces](https://github.com/kpu/preprocess/issues/21) in some cases, can't handle languages without spaces, for example.
 Check outputs before using it.
 
