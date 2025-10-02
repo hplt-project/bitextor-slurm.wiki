@@ -193,7 +193,7 @@ For `07.fix`
 TPB=256 TPN=32 ./07.fix.sh $collection eu
 ```
 
-For `08.score` 
+For `08.score` (jobs are set to use one gpu per slurm job, as there is no parallelization inside 08.score, to use more resources in parallel, reduce the TPB so more jobs are allocated)
 ```
 TPB=256 TPN=32 ./08.score.sh $collection eu
 ```
