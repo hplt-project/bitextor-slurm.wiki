@@ -118,7 +118,7 @@ Note the use of `foldfilter` wrapper to chop very long lines before translation 
 Check outputs before using it.
 
 ### Run teacher models with CTranslate2 on CPU
-To use an OpusMT teacher with CTranslate2, download the zip, extract it, convert the model and copy the vocab files like this:
+To use an OpusMT model (or any Marian model that is not a Bergamot student) with CTranslate2, download the zip, extract it, convert the model and copy the vocab files like this:
 ```
 cd bitextor-slurm
 singularity exec -B $(pwd -P) --pwd $(pwd -P) bitextor-slurm.sif bash
