@@ -19,7 +19,7 @@ git checkout lumi
 
 Add a symlink from the latest version of the container file located at `/scratch/project_462000688/bitextor-slurm-containers` to the `bitextor-slurm` directory:
 ```
-ln -s /scratch/project_462000688/bitextor-slurm-containers/bitextor-slurm-v4.sif ./bitextor-slurm.sif
+ln -s /project/project_465001864/bitextor-slurm-containers/bitextor-slurm-v4.sif ./bitextor-slurm.sif
 ```
 
 Edit `config.d/10.lumi.sh` to set up working directories for processed data:
